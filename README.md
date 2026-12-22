@@ -7,7 +7,7 @@ Plain HTML and CSS plus a few lines of script, no build step.
 
 - `index.html`: the page, including every face as real text; `HOLD` and `FLICK` set the timing
 - `faces/`: one colour pixel per character, generated
-- `og.jpg`: preview image for shared links
+- `og.jpg`: preview image for shared links (`og.png` is the same picture; old cached previews still point to it, so keep it)
 - `tools/*.jpg`: the embroidered portraits (AI-generated from photos), shown in name order
 - `tools/ascii.py`: rebuilds everything from those: `python3 tools/ascii.py`
 
