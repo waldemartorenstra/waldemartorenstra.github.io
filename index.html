@@ -12,16 +12,22 @@
 <meta property="og:image" content="https://waldemartorenstra.nl/og.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text x='16' y='26' text-anchor='middle' font-family='Courier New,monospace' font-weight='700' font-size='30' fill='%23231711'>W</text></svg>">
 <style>
-  :root { --cols: 240; --rows: 99;
+  :root { --cols: 240; --rows: 99; --fit: 1;
     /* as large as fits the screen both ways: a character is 0.6em wide, 0.9em high */
-    --w: min(100vw, 100svh * (var(--cols) * 0.6) / (var(--rows) * 0.9));
+    --w: calc(var(--fit) * min(100vw, 100svh * (var(--cols) * 0.6) / (var(--rows) * 0.9)));
     --cloth: 0.8; }
   * { margin: 0; box-sizing: border-box; }
   html { background: #fff; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; overflow-x: hidden; position: relative; isolation: isolate; }
   h1, pre { font-family: "Courier New", Courier, "Liberation Mono", monospace; font-weight: 700; }
-  h1 { position: absolute; z-index: 1; top: clamp(1.25rem, 3vw, 3rem); left: clamp(1.25rem, 3vw, 3rem); font-size: clamp(1.25rem, 2.2vw, 2.5rem); line-height: 1; text-transform: uppercase; color: #231711; }
+  header { position: absolute; z-index: 1; top: clamp(1.25rem, 3vw, 3rem); left: clamp(1.25rem, 3vw, 3rem); color: #231711; }
+  h1 { font-size: clamp(1.25rem, 2.2vw, 2.5rem); line-height: 1; text-transform: uppercase; }
   h1 span { display: block; }
+  address { margin-top: 0.9em; font: 700 clamp(0.8125rem, 1.05vw, 1.125rem)/1.3 "Courier New", Courier, "Liberation Mono", monospace; }
+  address > * { display: block; width: fit-content; padding: 0.2em 0; }
+  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid; outline-offset: 3px; }
   main { display: grid; flex: none; width: var(--w); }
   /* every font listed is 0.6em wide per character, so cols * 0.6em = --w */
   pre {
@@ -35,10 +41,20 @@
   pre::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--thread) 0 0 / 100% 100% no-repeat; opacity: var(--cloth); }
   pre.on, main:not(:has(.on)) pre:first-child { visibility: visible; }
   pre::selection { color: #fff; background: #231711; }
+  /* small landscape screens: make room for the text beside the portrait */
+  @media (min-aspect-ratio: 5/4) and (max-width: 900px) { :root { --fit: 0.85; } body { align-items: flex-end; } }
 </style>
 </head>
 <body>
-<h1><span>Waldemar</span> <span>Torenstra</span></h1>
+<header>
+  <h1><span>Waldemar</span> <span>Torenstra</span></h1>
+  <address>
+    <span>Agent: Suzanne Angevaare</span>
+    <a href="https://www.movershaker.nl/talenten/waldemar-torenstra">Mover Shaker</a>
+    <a href="mailto:suzanne@movershaker.nl">suzanne@movershaker.nl</a>
+    <a href="tel:+31204284301">020 428 43 01</a>
+  </address>
+</header>
 <main role="img" aria-label="Portret van Waldemar Torenstra in zeven gezichtsuitdrukkingen, geborduurd in letters en leestekens">
 <pre style="--thread: url(faces/1-stern.png)">
                                                                                                  .   .                                                                                                                                          
