@@ -12,7 +12,10 @@
 <meta property="og:image" content="https://waldemartorenstra.nl/og.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text x='16' y='26' text-anchor='middle' font-family='Courier New,monospace' font-weight='700' font-size='30' fill='%23231711'>W</text></svg>">
 <style>
-  :root { --cols: 240; --w: 100vw; --cloth: 0.8; }
+  :root { --cols: 240; --rows: 99;
+    /* as large as fits the screen both ways: a character is 0.6em wide, 0.9em high */
+    --w: min(100vw, 100svh * (var(--cols) * 0.6) / (var(--rows) * 0.9));
+    --cloth: 0.8; }
   * { margin: 0; box-sizing: border-box; }
   html { background: #fff; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; overflow-x: hidden; position: relative; isolation: isolate; }
@@ -32,8 +35,6 @@
   pre::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--thread) 0 0 / 100% 100% no-repeat; opacity: var(--cloth); }
   pre.on, main:not(:has(.on)) pre:first-child { visibility: visible; }
   pre::selection { color: #fff; background: #231711; }
-  /* on a phone the shoulders run off the sides so the face stays large */
-  @media (max-aspect-ratio: 1/1) { :root { --w: 185vw; } }
 </style>
 </head>
 <body>

@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-COLS = 240            # characters per line; index.html's --cols must match
+COLS = 240            # characters per line; index.html's --cols and --rows must match
 W, H = 12, 18         # sampling cell = 0.6em x 0.9em, as in the CSS
 CROP_BOTTOM = 0.93    # keep the top 93%
 EVEN, TONE = 0.45, 0.85  # shadow lift; higher TONE = lighter portrait
@@ -65,6 +65,7 @@ faces = [face(p) for p in sorted((ROOT / "tools").glob("*.jpg"))]
 page = ROOT / "index.html"
 src = page.read_text()
 new, n = re.subn(r"(<main[^>]*>).*?(</main>)", lambda m: "\n".join([m[1], *faces, m[2]]), src, flags=re.S)
-assert n == 1 and f"--cols: {COLS};" in src, "index.html: <main> or --cols out of step"
+rows = Image.open(next((ROOT / "faces").glob("*.png"))).height
+assert n == 1 and f"--cols: {COLS}; --rows: {rows};" in src, "index.html: <main>, --cols or --rows out of step"
 page.write_text(new)
 print(len(faces), "faces")
