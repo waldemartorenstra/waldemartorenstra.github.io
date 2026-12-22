@@ -15,3 +15,20 @@ Preview: open `index.html` in a browser.
 
 Domain and DNS are at Flexwebhosting. Leave the MX, TXT and wildcard (`*`)
 records alone: `mail.waldemartorenstra.nl` only resolves through the wildcard.
+
+## Adding or changing a face
+
+1. Have an image model redraw a photo as embroidery, 1536 x 1024, with an existing
+   `tools/*.jpg` as the second reference image. The prompt that worked:
+   "Redraw the man in the first image as a machine-embroidered portrait, in exactly the
+   thread technique, stitch size, colours, contrast, scale and framing of the second image,
+   which shows the same man. The face, head angle and expression come from the first image.
+   Plain dark charcoal crew-neck sweatshirt, no print, no text. Eyes at the same height,
+   face centred, whole hair in frame, shoulders off the bottom edge. Flat pure white background."
+2. Save it as `tools/<number>-<name>.jpg`; the number sets the order.
+3. Run `python3 tools/ascii.py`, and `python3 tools/share-image.py` if the first face changed.
+
+## Publishing
+
+A push to `main` goes live on GitHub Pages within a minute or two. `CNAME` ties the
+site to the domain, so leave it in place.
